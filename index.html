@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -9,409 +10,69 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
-font-family:sans-serif;
-background:#f5f5f5;
-margin:0;
-padding:15px
-}
-
-.card{
-background:white;
-border-radius:12px;
-padding:15px;
-box-shadow:0 2px 8px rgba(0,0,0,.15)
-}
-
-h1{
-text-align:center;
-color:#1565c0;
-margin-bottom:10px
-}
-
-.header-info{
-background:#e3f2fd;
-border-radius:10px;
-padding:12px;
-margin-bottom:15px;
-font-size:17px;
-line-height:1.7
-}
-
-.header-company{
-font-size:20px;
-font-weight:bold
-}
-
+body{font-family:sans-serif;background:#f5f5f5;margin:0;padding:15px}
+.card{background:white;border-radius:12px;padding:15px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+h1{text-align:center;color:#1565c0;margin-bottom:10px}
+.header-info{background:#e3f2fd;border-radius:10px;padding:12px;margin-bottom:15px;font-size:17px;line-height:1.7}
+.header-company{font-size:20px;font-weight:bold}
 .header-row{font-weight:bold}
-
-.settings-button{
-width:100%;
-margin-top:10px;
-padding:10px;
-font-size:16px;
-background:#757575;
-color:white;
-border:none;
-border-radius:8px
-}
-
-.settings{
-display:none;
-background:#f5f5f5;
-border-radius:10px;
-padding:12px;
-margin-bottom:15px
-}
-
-.settings h2{
-margin-top:0;
-color:#1565c0
-}
-
-label{
-display:block;
-margin-top:15px;
-font-weight:bold;
-font-size:18px
-}
-
-input{
-width:100%;
-padding:12px;
-font-size:20px;
-border-radius:8px;
-border:1px solid #ccc
-}
-
-button{
-width:100%;
-margin-top:20px;
-padding:15px;
-font-size:22px;
-background:#1565c0;
-color:white;
-border:none;
-border-radius:10px
-}
-
+.settings-button{width:100%;margin-top:10px;padding:10px;font-size:16px;background:#757575;color:white;border:none;border-radius:8px}
+.settings{display:none;background:#f5f5f5;border-radius:10px;padding:12px;margin-bottom:15px}
+.settings h2{margin-top:0;color:#1565c0}
+label{display:block;margin-top:15px;font-weight:bold;font-size:18px}
+input{width:100%;padding:12px;font-size:20px;border-radius:8px;border:1px solid #ccc}
+button{width:100%;margin-top:20px;padding:15px;font-size:22px;background:#1565c0;color:white;border:none;border-radius:10px}
 .settings-save{background:#2e7d32}
 .distance{background:#eeeeee}
-
-.auto-info{
-font-size:14px;
-color:#555;
-margin-top:5px
-}
-
-.edit-mode{
-background:#fff3cd;
-border:2px solid #ff9800;
-border-radius:10px;
-padding:10px;
-margin-top:15px;
-color:#795548;
-font-weight:bold;
-text-align:center
-}
-
+.auto-info{font-size:14px;color:#555;margin-top:5px}
+.edit-mode{background:#fff3cd;border:2px solid #ff9800;border-radius:10px;padding:10px;margin-top:15px;color:#795548;font-weight:bold;text-align:center}
 .cancel-button{background:#757575}
-
-.monthly-print{
-margin-top:25px;
-padding:15px;
-background:#e3f2fd;
-border-radius:10px
-}
-
-.monthly-print h2{
-margin-top:0;
-color:#1565c0
-}
-
-.monthly-list{
-margin-top:25px;
-display:none
-}
-
+.monthly-print{margin-top:25px;padding:15px;background:#e3f2fd;border-radius:10px}
+.monthly-print h2{margin-top:0;color:#1565c0}
+.monthly-list{margin-top:25px;display:none}
 .monthly-list h2{color:#1565c0}
-
-.monthly-summary{
-background:#eeeeee;
-padding:12px;
-border-radius:8px;
-font-size:18px;
-font-weight:bold;
-margin-bottom:10px;
-line-height:1.8
-}
-
+.monthly-summary{background:#eeeeee;padding:12px;border-radius:8px;font-size:18px;font-weight:bold;margin-bottom:10px;line-height:1.8}
 .saved-reports{margin-top:30px}
-
-.saved-reports h2{
-color:#1565c0;
-margin-bottom:12px
-}
-
-.saved-month{
-margin-top:12px;
-border-radius:10px;
-overflow:hidden;
-border:1px solid #ccc;
-background:#fafafa
-}
-
-.saved-month-header{
-width:100%;
-margin:0;
-padding:14px;
-font-size:19px;
-font-weight:bold;
-background:#e3f2fd;
-color:#1565c0;
-border:none;
-border-radius:0;
-text-align:left;
-cursor:pointer
-}
-
-.saved-month-content{
-display:none;
-padding:8px;
-background:white
-}
-
+.saved-reports h2{color:#1565c0;margin-bottom:12px}
+.saved-month{margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid #ccc;background:#fafafa}
+.saved-month-header{width:100%;margin:0;padding:14px;font-size:19px;font-weight:bold;background:#e3f2fd;color:#1565c0;border:none;border-radius:0;text-align:left;cursor:pointer}
+.saved-month-content{display:none;padding:8px;background:white}
 .saved-month-content.open{display:block}
-
-.saved-month-count{
-font-size:15px;
-font-weight:normal;
-color:#555;
-margin-left:5px
-}
-
-.saved-report-card{
-background:#fff;
-border:1px solid #ddd;
-border-radius:9px;
-padding:10px;
-margin-top:8px;
-font-size:16px;
-line-height:1.7
-}
-
-.saved-report-date{
-font-size:17px;
-font-weight:bold;
-color:#1565c0;
-margin-bottom:4px
-}
-
-.saved-report-distance{
-font-size:18px;
-font-weight:bold
-}
-
-.saved-report-actions{
-display:flex;
-gap:8px;
-margin-top:8px
-}
-
-.saved-report-actions button{
-margin:0;
-flex:1;
-padding:9px 5px;
-font-size:15px;
-border-radius:7px
-}
-
+.saved-month-count{font-size:15px;font-weight:normal;color:#555;margin-left:5px}
+.saved-report-card{background:#fff;border:1px solid #ddd;border-radius:9px;padding:10px;margin-top:8px;font-size:16px;line-height:1.7}
+.saved-report-date{font-size:17px;font-weight:bold;color:#1565c0;margin-bottom:4px}
+.saved-report-distance{font-size:18px;font-weight:bold}
+.saved-report-actions{display:flex;gap:8px;margin-top:8px}
+.saved-report-actions button{margin:0;flex:1;padding:9px 5px;font-size:15px;border-radius:7px}
 .saved-edit-button{background:#2e7d32}
 .saved-delete-button{background:#d32f2f}
-
-.no-saved-reports{
-background:#eeeeee;
-border-radius:8px;
-padding:15px;
-text-align:center;
-color:#666
-}
-
-.oil-toggle-button{
-margin-top:25px;
-background:#ef6c00
-}
-
-.oil-management{
-display:none;
-margin-top:15px;
-padding:15px;
-background:#fff8e1;
-border-radius:10px;
-border:2px solid #ffb300
-}
-
-.oil-management h2{
-margin-top:0;
-color:#e65100
-}
-
-.oil-current{
-background:white;
-border-radius:8px;
-padding:12px;
-margin-top:10px;
-font-size:18px;
-line-height:1.8
-}
-
-.oil-next{
-font-size:22px;
-font-weight:bold;
-color:#e65100
-}
-
-.oil-warning{
-background:#ffebee;
-border:2px solid #e53935;
-color:#c62828;
-padding:12px;
-border-radius:8px;
-margin-top:10px;
-font-size:18px;
-font-weight:bold;
-display:none
-}
-
-.oil-ok{
-background:#e8f5e9;
-border:2px solid #43a047;
-color:#2e7d32;
-padding:12px;
-border-radius:8px;
-margin-top:10px;
-font-size:16px;
-font-weight:bold;
-display:none
-}
-
+.no-saved-reports{background:#eeeeee;border-radius:8px;padding:15px;text-align:center;color:#666}
+.oil-toggle-button{margin-top:25px;background:#ef6c00}
+.oil-management{display:none;margin-top:15px;padding:15px;background:#fff8e1;border-radius:10px;border:2px solid #ffb300}
+.oil-management h2{margin-top:0;color:#e65100}
+.oil-current{background:white;border-radius:8px;padding:12px;margin-top:10px;font-size:18px;line-height:1.8}
+.oil-next{font-size:22px;font-weight:bold;color:#e65100}
+.oil-warning{background:#ffebee;border:2px solid #e53935;color:#c62828;padding:12px;border-radius:8px;margin-top:10px;font-size:18px;font-weight:bold;display:none}
+.oil-ok{background:#e8f5e9;border:2px solid #43a047;color:#2e7d32;padding:12px;border-radius:8px;margin-top:10px;font-size:16px;font-weight:bold;display:none}
 .oil-save{background:#ef6c00}
-
-.oil-delete{
-background:#d32f2f;
-color:white;
-border:none;
-border-radius:6px;
-padding:7px 10px;
-margin:0;
-width:auto;
-font-size:13px
-}
-
-.fuel-toggle-button{
-margin-top:25px;
-background:#1976d2
-}
-
-.fuel-management{
-display:none;
-margin-top:15px;
-padding:15px;
-background:#e3f2fd;
-border-radius:10px;
-border:2px solid #1976d2
-}
-
-.fuel-management h2{
-margin-top:0;
-color:#1565c0
-}
-
+.oil-delete{background:#d32f2f;color:white;border:none;border-radius:6px;padding:7px 10px;margin:0;width:auto;font-size:13px}
+.fuel-toggle-button{margin-top:25px;background:#1976d2}
+.fuel-management{display:none;margin-top:15px;padding:15px;background:#e3f2fd;border-radius:10px;border:2px solid #1976d2}
+.fuel-management h2{margin-top:0;color:#1565c0}
 .fuel-save{background:#1976d2}
-
-.fuel-delete{
-background:#d32f2f;
-color:white;
-border:none;
-border-radius:6px;
-padding:7px 10px;
-margin:0;
-width:auto;
-font-size:13px
-}
-
-.fuel-history-item{
-background:white;
-border:1px solid #ddd;
-border-radius:8px;
-padding:10px;
-margin-top:8px;
-font-size:16px;
-line-height:1.7
-}
-
-.fuel-economy{
-font-size:20px;
-font-weight:bold;
-color:#1565c0
-}
-
-.fuel-mark{
-font-weight:bold;
-color:#1565c0
-}
-
+.fuel-delete{background:#d32f2f;color:white;border:none;border-radius:6px;padding:7px 10px;margin:0;width:auto;font-size:13px}
+.fuel-history-item{background:white;border:1px solid #ddd;border-radius:8px;padding:10px;margin-top:8px;font-size:16px;line-height:1.7}
+.fuel-economy{font-size:20px;font-weight:bold;color:#1565c0}
+.fuel-mark{font-weight:bold;color:#1565c0}
 .fuel-row{background:#e3f2fd}
-
-table{
-width:100%;
-margin-top:20px;
-border-collapse:collapse
-}
-
-th,td{
-border:1px solid #ccc;
-padding:8px;
-text-align:center
-}
-
-th{
-background:#1565c0;
-color:white
-}
-
-.edit-button{
-background:#2e7d32;
-color:white;
-border:none;
-border-radius:6px;
-padding:8px 10px;
-margin:0 0 5px 0;
-width:auto;
-font-size:14px
-}
-
-.delete-button{
-background:#d32f2f;
-color:white;
-border:none;
-border-radius:6px;
-padding:8px 10px;
-margin:0;
-width:auto;
-font-size:14px
-}
-
+table{width:100%;margin-top:20px;border-collapse:collapse}
+th,td{border:1px solid #ccc;padding:8px;text-align:center}
+th{background:#1565c0;color:white}
+.edit-button{background:#2e7d32;color:white;border:none;border-radius:6px;padding:8px 10px;margin:0 0 5px 0;width:auto;font-size:14px}
+.delete-button{background:#d32f2f;color:white;border:none;border-radius:6px;padding:8px 10px;margin:0;width:auto;font-size:14px}
 .action-cell{white-space:nowrap}
-
-.oil-mark{
-font-weight:bold;
-color:#e65100
-}
-
+.oil-mark{font-weight:bold;color:#e65100}
 .oil-row{background:#fff8e1}
-
 @media(max-width:600px){
 table{font-size:12px}
 th,td{padding:5px}
@@ -434,32 +95,23 @@ th,td{padding:5px}
 
 <div class="settings" id="settings">
 <h2>基本情報設定</h2>
-
 <label>会社名</label>
 <input type="text" id="settingCompany" placeholder="会社名を入力">
-
 <label>車番</label>
 <input type="text" id="settingCar" placeholder="車番を入力">
-
 <label>運転者名</label>
 <input type="text" id="settingDriver" placeholder="運転者名を入力">
-
 <button class="settings-save" onclick="saveSettings()">基本情報を保存</button>
 </div>
 
-<div id="editMode" class="edit-mode" style="display:none;">
-✏️ 日報を編集中です
-</div>
+<div id="editMode" class="edit-mode" style="display:none;">✏️ 日報を編集中です</div>
 
 <label>日付</label>
 <input type="date" id="date">
 
 <label>出発時走行距離</label>
 <input type="number" id="start" placeholder="前回の帰社時走行距離から自動入力">
-
-<div class="auto-info">
-※休みの日があっても、直近の日報の帰社時走行距離から自動入力されます
-</div>
+<div class="auto-info">※休みの日があっても、直近の日報の帰社時走行距離から自動入力されます</div>
 
 <label>帰社時走行距離</label>
 <input type="number" id="returnMileage" placeholder="帰社時の走行距離を入力">
@@ -471,7 +123,6 @@ th,td{padding:5px}
 <input type="text" id="work" placeholder="運行内容を入力">
 
 <button id="saveButton" onclick="save()">日報を保存</button>
-
 <button id="cancelEditButton" class="cancel-button" onclick="cancelEdit()" style="display:none;">編集をキャンセル</button>
 
 <!-- 給油管理 -->
@@ -479,19 +130,12 @@ th,td{padding:5px}
 
 <div class="fuel-management" id="fuelManagement">
 <h2>⛽ 給油管理</h2>
-
-<div class="auto-info">
-※給油したときに、スタンドで走行距離と給油量を入力してください
-</div>
-
+<div class="auto-info">※給油したときに、スタンドで走行距離と給油量を入力してください</div>
 <label>給油時走行距離</label>
 <input type="number" id="fuelMileage" placeholder="例：125320">
-
 <label>給油量（L）</label>
 <input type="number" id="fuelLiters" step="0.1" placeholder="例：38.5">
-
 <button class="fuel-save" onclick="saveFuel()">⛽ 給油を記録</button>
-
 <div id="fuelHistory" style="margin-top:15px;"></div>
 </div>
 
@@ -500,7 +144,6 @@ th,td{padding:5px}
 
 <div class="oil-management" id="oilManagement">
 <h2>🛢️ オイル交換管理</h2>
-
 <div class="oil-current">
 現在の走行距離：
 <strong id="oilCurrentMileage">---</strong> km
@@ -508,19 +151,12 @@ th,td{padding:5px}
 次回オイル交換：
 <span class="oil-next" id="oilNextMileage">未登録</span>
 </div>
-
 <div class="oil-warning" id="oilWarning"></div>
 <div class="oil-ok" id="oilOk"></div>
-
 <label>オイル交換時の走行距離</label>
 <input type="number" id="oilChangeMileage" placeholder="例：124761">
-
-<div class="auto-info">
-※次回交換距離は「交換時の走行距離＋4,000km」です
-</div>
-
+<div class="auto-info">※次回交換距離は「交換時の走行距離＋4,000km」です</div>
 <button class="oil-save" onclick="saveOilChange()">🛢️ オイル交換を記録</button>
-
 <div id="oilHistory" style="margin-top:15px;"></div>
 </div>
 
@@ -537,19 +173,10 @@ th,td{padding:5px}
 <div class="monthly-list" id="monthlyList">
 <h2>📅 月間日報一覧</h2>
 <div class="monthly-summary" id="monthlySummary"></div>
-
 <table>
 <thead>
 <tr>
-<th>日付</th>
-<th>運転者</th>
-<th>車番</th>
-<th>出発</th>
-<th>帰社</th>
-<th>距離</th>
-<th>運行内容</th>
-<th>給油</th>
-<th>オイル交換</th>
+<th>日付</th><th>運転者</th><th>車番</th><th>出発</th><th>帰社</th><th>距離</th><th>運行内容</th><th>給油</th><th>オイル交換</th>
 </tr>
 </thead>
 <tbody id="monthlyListBody"></tbody>
@@ -570,9 +197,7 @@ let editingIndex=-1;
 /* 日付 */
 function getToday(){
 let today=new Date();
-return today.getFullYear()+"-"+
-String(today.getMonth()+1).padStart(2,"0")+"-"+
-String(today.getDate()).padStart(2,"0");
+return today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
 }
 
 function getDayOfWeek(dateString){
@@ -591,10 +216,8 @@ return parts[0]+"/"+parts[1]+"/"+parts[2]+"（"+getDayOfWeek(dateString)+"）";
 /* 直近の日報から出発時走行距離 */
 function loadPreviousMileage(){
 if(editingIndex!==-1)return;
-
 let date=document.getElementById("date").value;
 if(!date)return;
-
 let currentStart=document.getElementById("start").value;
 if(currentStart)return;
 
@@ -605,14 +228,7 @@ let settings=JSON.parse(settingsData);
 let reports=JSON.parse(localStorage.getItem("soukouReports"))||[];
 
 let previousReports=reports.filter(function(report){
-return(
-report.date &&
-report.date<date &&
-report.car===settings.car &&
-report.end!==undefined &&
-report.end!==null &&
-report.end!==""
-);
+return report.date&&report.date<date&&report.car===settings.car&&report.end!==undefined&&report.end!==null&&report.end!=="";
 });
 
 previousReports.sort(function(a,b){
@@ -622,9 +238,7 @@ return Number(b.end)-Number(a.end);
 
 if(previousReports.length===0)return;
 
-let previousReport=previousReports[0];
-document.getElementById("start").value=previousReport.end;
-
+document.getElementById("start").value=previousReports[0].end;
 calculateDistance();
 saveDraft();
 }
@@ -632,7 +246,6 @@ saveDraft();
 /* 基本情報 */
 function toggleSettings(){
 let settings=document.getElementById("settings");
-
 if(settings.style.display==="block"){
 settings.style.display="none";
 }else{
@@ -651,33 +264,24 @@ alert("会社名・車番・運転者名を入力してください");
 return;
 }
 
-localStorage.setItem("soukouSettings",JSON.stringify({
-company:company,
-car:car,
-driver:driver
-}));
-
+localStorage.setItem("soukouSettings",JSON.stringify({company:company,car:car,driver:driver}));
 updateHeader();
 document.getElementById("settings").style.display="none";
 document.getElementById("start").value="";
-
 loadPreviousMileage();
 updateOilManagement();
 updateFuelManagement();
-
 alert("基本情報を保存しました！");
 }
 
 function loadSettings(){
 let saved=localStorage.getItem("soukouSettings");
-
 if(!saved){
 document.getElementById("settingCompany").value="";
 document.getElementById("settingCar").value="";
 document.getElementById("settingDriver").value="";
 return;
 }
-
 let settings=JSON.parse(saved);
 document.getElementById("settingCompany").value=settings.company||"";
 document.getElementById("settingCar").value=settings.car||"";
@@ -686,14 +290,12 @@ document.getElementById("settingDriver").value=settings.driver||"";
 
 function updateHeader(){
 let saved=localStorage.getItem("soukouSettings");
-
 if(!saved){
 document.getElementById("headerCompany").textContent="会社名未設定";
 document.getElementById("headerCar").textContent="未設定";
 document.getElementById("headerDriver").textContent="未設定";
 return;
 }
-
 let settings=JSON.parse(saved);
 document.getElementById("headerCompany").textContent=settings.company||"会社名未設定";
 document.getElementById("headerCar").textContent=settings.car||"未設定";
@@ -704,49 +306,40 @@ document.getElementById("headerDriver").textContent=settings.driver||"未設定"
 function calculateDistance(){
 let start=Number(document.getElementById("start").value);
 let end=Number(document.getElementById("returnMileage").value);
-
-document.getElementById("distance").value=
-end>=start&&start>0?(end-start)+" km":"";
+document.getElementById("distance").value=end>=start&&start>0?(end-start)+" km":"";
 }
 
 /* 下書き */
 function saveDraft(){
 if(editingIndex!==-1)return;
-
 let draft={
 date:document.getElementById("date").value,
 start:document.getElementById("start").value,
 returnMileage:document.getElementById("returnMileage").value,
 work:document.getElementById("work").value
 };
-
 localStorage.setItem("soukouDraft",JSON.stringify(draft));
 }
 
 function loadDraft(){
 let saved=localStorage.getItem("soukouDraft");
-
 if(!saved){
 setToday();
 loadPreviousMileage();
 return;
 }
-
 let draft=JSON.parse(saved);
 let today=getToday();
-
 if(draft.date!==today){
 localStorage.removeItem("soukouDraft");
 setToday();
 loadPreviousMileage();
 return;
 }
-
 document.getElementById("date").value=draft.date||today;
 document.getElementById("start").value=draft.start||"";
 document.getElementById("returnMileage").value=draft.returnMileage||"";
 document.getElementById("work").value=draft.work||"";
-
 if(!draft.start)loadPreviousMileage();
 calculateDistance();
 }
@@ -762,28 +355,22 @@ let report=reports[index];
 if(!report)return;
 
 editingIndex=index;
-
 document.getElementById("date").value=report.date;
 document.getElementById("start").value=report.start;
 document.getElementById("returnMileage").value=report.end;
 document.getElementById("work").value=report.work||"";
-
 calculateDistance();
-
 document.getElementById("editMode").style.display="block";
 document.getElementById("saveButton").textContent="変更を保存";
 document.getElementById("cancelEditButton").style.display="block";
-
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function cancelEdit(){
 editingIndex=-1;
-
 document.getElementById("editMode").style.display="none";
 document.getElementById("saveButton").textContent="日報を保存";
 document.getElementById("cancelEditButton").style.display="none";
-
 clearInputs();
 setToday();
 loadPreviousMileage();
@@ -802,22 +389,17 @@ calculateDistance();
 saveDraft();
 updateOilManagement();
 });
-
 document.getElementById("returnMileage").addEventListener("input",function(){
 calculateDistance();
 saveDraft();
 updateOilManagement();
 });
-
 document.getElementById("work").addEventListener("input",saveDraft);
-
 document.getElementById("date").addEventListener("change",function(){
 if(editingIndex!==-1)return;
-
 document.getElementById("start").value="";
 document.getElementById("returnMileage").value="";
 document.getElementById("distance").value="";
-
 saveDraft();
 loadPreviousMileage();
 });
@@ -825,7 +407,6 @@ loadPreviousMileage();
 /* 日報保存 */
 function save(){
 let settingsData=localStorage.getItem("soukouSettings");
-
 if(!settingsData){
 alert("先に「基本情報を変更」から\n会社名・車番・運転者名を設定してください");
 document.getElementById("settings").style.display="block";
@@ -843,7 +424,6 @@ if(!date||!start||!end){
 alert("日付・出発時走行距離・帰社時走行距離を入力してください");
 return;
 }
-
 if(end<start){
 alert("帰社時走行距離は、出発時走行距離以上にしてください");
 return;
@@ -867,14 +447,11 @@ memo:""
 if(editingIndex!==-1){
 reports[editingIndex]=report;
 localStorage.setItem("soukouReports",JSON.stringify(reports));
-
 alert("日報を変更しました！");
 editingIndex=-1;
-
 document.getElementById("editMode").style.display="none";
 document.getElementById("saveButton").textContent="日報を保存";
 document.getElementById("cancelEditButton").style.display="none";
-
 clearInputs();
 localStorage.removeItem("soukouDraft");
 setToday();
@@ -882,45 +459,33 @@ displayReports();
 loadPreviousMileage();
 updateOilManagement();
 updateFuelManagement();
-
-if(document.getElementById("monthlyList").style.display==="block"){
-showMonthlyList();
-}
+if(document.getElementById("monthlyList").style.display==="block")showMonthlyList();
 return;
 }
 
 reports.push(report);
 localStorage.setItem("soukouReports",JSON.stringify(reports));
 localStorage.removeItem("soukouDraft");
-
 displayReports();
 alert("日報を保存しました！");
-
 clearInputs();
 setToday();
 loadPreviousMileage();
 updateOilManagement();
 updateFuelManagement();
-
-if(document.getElementById("monthlyList").style.display==="block"){
-showMonthlyList();
-}
+if(document.getElementById("monthlyList").style.display==="block")showMonthlyList();
 }
 
 /* 日報削除 */
 function deleteReport(index){
 if(!confirm("この日報を削除しますか？"))return;
-
 let reports=JSON.parse(localStorage.getItem("soukouReports"))||[];
 reports.splice(index,1);
-
 localStorage.setItem("soukouReports",JSON.stringify(reports));
-
 displayReports();
 showMonthlyList();
 updateOilManagement();
 updateFuelManagement();
-
 alert("日報を削除しました");
 }
 
@@ -928,15 +493,10 @@ alert("日報を削除しました");
 function displayReports(){
 let reports=JSON.parse(localStorage.getItem("soukouReports"))||[];
 let list=document.getElementById("list");
-
 list.innerHTML="";
 
 if(reports.length===0){
-list.innerHTML=`
-<div class="no-saved-reports">
-まだ保存された日報はありません
-</div>
-`;
+list.innerHTML='<div class="no-saved-reports">まだ保存された日報はありません</div>';
 return;
 }
 
@@ -949,19 +509,13 @@ return b.report.date.localeCompare(a.report.date);
 });
 
 let groups={};
-
 sortedReports.forEach(function(item){
-let report=item.report;
-let month=report.date?report.date.substring(0,7):"不明";
-
+let month=item.report.date?item.report.date.substring(0,7):"不明";
 if(!groups[month])groups[month]=[];
 groups[month].push(item);
 });
 
-let months=Object.keys(groups).sort(function(a,b){
-return b.localeCompare(a);
-});
-
+let months=Object.keys(groups).sort(function(a,b){return b.localeCompare(a);});
 let currentMonth=getToday().substring(0,7);
 
 months.forEach(function(month){
@@ -993,7 +547,6 @@ ${arrow} 📅 ${monthLabel}
 items.forEach(function(item){
 let report=item.report;
 let index=item.index;
-
 html+=`
 <div class="saved-report-card">
 <div class="saved-report-date">${formatDateWithDay(report.date)}</div>
@@ -1011,20 +564,14 @@ html+=`
 `;
 });
 
-html+=`
-</div>
-</div>
-`;
-
+html+=`</div></div>`;
 list.innerHTML+=html;
 });
 }
 
-/* 保存済み日報 月 開閉 */
 function toggleSavedMonth(monthId,button){
 let content=document.getElementById(monthId);
 if(!content)return;
-
 if(content.classList.contains("open")){
 content.classList.remove("open");
 button.textContent=button.textContent.replace("▼","▶");
@@ -1042,7 +589,6 @@ return JSON.parse(localStorage.getItem("soukouOilRecords"))||[];
 function toggleOilManagement(){
 let management=document.getElementById("oilManagement");
 let button=document.getElementById("oilToggleButton");
-
 if(management.style.display==="block"){
 management.style.display="none";
 button.textContent="🛢️ オイル交換管理を見る";
@@ -1055,68 +601,41 @@ button.textContent="📕 オイル交換管理を閉じる";
 
 function saveOilChange(){
 let mileage=Number(document.getElementById("oilChangeMileage").value);
-
 if(!mileage||mileage<=0){
 alert("オイル交換時の走行距離を入力してください");
 return;
 }
-
 let settingsData=localStorage.getItem("soukouSettings");
-
 if(!settingsData){
 alert("先に基本情報を設定してください");
 return;
 }
-
 let settings=JSON.parse(settingsData);
 let date=document.getElementById("date").value||getToday();
 let nextMileage=mileage+4000;
 let records=getOilRecords();
-
-records.push({
-date:date,
-mileage:mileage,
-nextMileage:nextMileage,
-car:settings.car,
-driver:settings.driver
-});
-
+records.push({date:date,mileage:mileage,nextMileage:nextMileage,car:settings.car,driver:settings.driver});
 localStorage.setItem("soukouOilRecords",JSON.stringify(records));
 document.getElementById("oilChangeMileage").value="";
 updateOilManagement();
-
-if(document.getElementById("monthlyList").style.display==="block"){
-showMonthlyList();
-}
-
-alert(
-"オイル交換を記録しました！\n\n"+
-"交換時："+mileage.toLocaleString()+" km\n"+
-"次回交換："+nextMileage.toLocaleString()+" km"
-);
+if(document.getElementById("monthlyList").style.display==="block")showMonthlyList();
+alert("オイル交換を記録しました！\n\n交換時："+mileage.toLocaleString()+" km\n次回交換："+nextMileage.toLocaleString()+" km");
 }
 
 function deleteOilRecord(index){
 if(!confirm("このオイル交換記録を削除しますか？"))return;
-
 let records=getOilRecords();
 records.splice(index,1);
 localStorage.setItem("soukouOilRecords",JSON.stringify(records));
-
 updateOilManagement();
-
-if(document.getElementById("monthlyList").style.display==="block"){
-showMonthlyList();
-}
+if(document.getElementById("monthlyList").style.display==="block")showMonthlyList();
 }
 
 /* 現在の走行距離 */
 function getCurrentMileage(){
 let reports=JSON.parse(localStorage.getItem("soukouReports"))||[];
 let settingsData=localStorage.getItem("soukouSettings");
-
 if(!settingsData)return 0;
-
 let settings=JSON.parse(settingsData);
 let mileageList=[];
 
@@ -1127,7 +646,6 @@ mileageList.push(Number(report.end));
 });
 
 let oilRecords=getOilRecords();
-
 oilRecords.forEach(function(record){
 if((!record.car||!settings.car||record.car===settings.car)&&record.mileage!==undefined&&record.mileage!==null&&record.mileage!==""){
 mileageList.push(Number(record.mileage));
@@ -1136,9 +654,7 @@ mileageList.push(Number(record.mileage));
 
 let currentInput=Number(document.getElementById("returnMileage").value);
 if(currentInput>0)mileageList.push(currentInput);
-
 if(mileageList.length===0)return 0;
-
 return Math.max.apply(null,mileageList);
 }
 
@@ -1146,18 +662,12 @@ return Math.max.apply(null,mileageList);
 function updateOilManagement(){
 let currentMileage=getCurrentMileage();
 let currentElement=document.getElementById("oilCurrentMileage");
-
-if(currentMileage>0){
-currentElement.textContent=currentMileage.toLocaleString();
-}else{
-currentElement.textContent="---";
-}
+currentElement.textContent=currentMileage>0?currentMileage.toLocaleString():"---";
 
 let records=getOilRecords();
 let nextElement=document.getElementById("oilNextMileage");
 let warningElement=document.getElementById("oilWarning");
 let okElement=document.getElementById("oilOk");
-
 warningElement.style.display="none";
 okElement.style.display="none";
 
@@ -1181,12 +691,10 @@ return Number(a.mileage)-Number(b.mileage);
 
 let latest=carRecords[carRecords.length-1];
 let nextMileage=Number(latest.nextMileage);
-
 nextElement.textContent=nextMileage.toLocaleString()+" km";
 
 if(currentMileage>0){
 let remaining=nextMileage-currentMileage;
-
 if(remaining<=0){
 warningElement.style.display="block";
 warningElement.textContent="🚨 オイル交換時期を超えています！ "+Math.abs(remaining).toLocaleString()+" km 超過";
@@ -1199,11 +707,10 @@ okElement.textContent="オイル交換まであと "+remaining.toLocaleString()+
 }
 }
 
-let historyHtml=`<h3 style="color:#e65100;">🛢️ オイル交換履歴</h3>`;
+let historyHtml='<h3 style="color:#e65100;">🛢️ オイル交換履歴</h3>';
 
 carRecords.slice().reverse().forEach(function(record){
 let originalIndex=records.indexOf(record);
-
 historyHtml+=`
 <div style="background:white;border:1px solid #ddd;border-radius:8px;padding:10px;margin-top:8px;">
 ${formatDateWithDay(record.date)}<br>
@@ -1213,7 +720,6 @@ ${formatDateWithDay(record.date)}<br>
 </div>
 `;
 });
-
 document.getElementById("oilHistory").innerHTML=historyHtml;
 }
 
@@ -1225,7 +731,6 @@ return JSON.parse(localStorage.getItem("soukouFuelRecords"))||[];
 function toggleFuelManagement(){
 let management=document.getElementById("fuelManagement");
 let button=document.getElementById("fuelToggleButton");
-
 if(management.style.display==="block"){
 management.style.display="none";
 button.textContent="⛽ 給油管理を見る";
@@ -1239,17 +744,11 @@ button.textContent="📕 給油管理を閉じる";
 /* 燃費計算 */
 function getFuelEconomy(record){
 if(!record)return null;
-
 let records=getFuelRecords();
 let targetCar=record.car||"";
 
 let carRecords=records.filter(function(item){
-return(
-item.mileage!==undefined&&
-item.mileage!==null&&
-item.mileage!==""&&
-(!targetCar||!item.car||item.car===targetCar)
-);
+return item.mileage!==undefined&&item.mileage!==null&&item.mileage!==""&&(!targetCar||!item.car||item.car===targetCar);
 });
 
 carRecords.sort(function(a,b){
@@ -1273,9 +772,7 @@ return Number(b.mileage)-Number(a.mileage);
 let previous=previousRecords[0];
 let distance=Number(record.mileage)-Number(previous.mileage);
 let liters=Number(record.liters);
-
 if(distance<=0||liters<=0)return null;
-
 return distance/liters;
 }
 
@@ -1288,14 +785,12 @@ if(!mileage||mileage<=0){
 alert("給油時走行距離を入力してください");
 return;
 }
-
 if(!liters||liters<=0){
 alert("給油量（L）を入力してください");
 return;
 }
 
 let settingsData=localStorage.getItem("soukouSettings");
-
 if(!settingsData){
 alert("先に基本情報を設定してください");
 return;
@@ -1310,67 +805,36 @@ return record.car===settings.car&&Number(record.mileage)>mileage;
 });
 
 if(laterRecord){
-let ok=confirm(
-"今回の走行距離より大きい給油記録があります。\n\n"+
-"今回："+mileage.toLocaleString()+" km\n"+
-"既存："+Number(laterRecord.mileage).toLocaleString()+" km\n\n"+
-"このまま記録しますか？"
-);
+let ok=confirm("今回の走行距離より大きい給油記録があります。\n\n今回："+mileage.toLocaleString()+" km\n既存："+Number(laterRecord.mileage).toLocaleString()+" km\n\nこのまま記録しますか？");
 if(!ok)return;
 }
 
-let newRecord={
-date:date,
-mileage:mileage,
-liters:liters,
-car:settings.car,
-driver:settings.driver
-};
-
+let newRecord={date:date,mileage:mileage,liters:liters,car:settings.car,driver:settings.driver};
 records.push(newRecord);
 localStorage.setItem("soukouFuelRecords",JSON.stringify(records));
 
 document.getElementById("fuelMileage").value="";
 document.getElementById("fuelLiters").value="";
-
 updateFuelManagement();
 
-if(document.getElementById("monthlyList").style.display==="block"){
-showMonthlyList();
-}
+if(document.getElementById("monthlyList").style.display==="block")showMonthlyList();
 
 let economy=getFuelEconomy(newRecord);
-
 if(economy){
-alert(
-"給油を記録しました！\n\n"+
-"給油時："+mileage.toLocaleString()+" km\n"+
-"給油量："+liters.toFixed(1)+" L\n"+
-"燃費："+economy.toFixed(1)+" km/L"
-);
+alert("給油を記録しました！\n\n給油時："+mileage.toLocaleString()+" km\n給油量："+liters.toFixed(1)+" L\n燃費："+economy.toFixed(1)+" km/L");
 }else{
-alert(
-"給油を記録しました！\n\n"+
-"給油時："+mileage.toLocaleString()+" km\n"+
-"給油量："+liters.toFixed(1)+" L\n\n"+
-"※前回の給油記録がないため、燃費は次回から計算します"
-);
+alert("給油を記録しました！\n\n給油時："+mileage.toLocaleString()+" km\n給油量："+liters.toFixed(1)+" L\n\n※前回の給油記録がないため、燃費は次回から計算します");
 }
 }
 
 /* 給油削除 */
 function deleteFuelRecord(index){
 if(!confirm("この給油記録を削除しますか？"))return;
-
 let records=getFuelRecords();
 records.splice(index,1);
 localStorage.setItem("soukouFuelRecords",JSON.stringify(records));
-
 updateFuelManagement();
-
-if(document.getElementById("monthlyList").style.display==="block"){
-showMonthlyList();
-}
+if(document.getElementById("monthlyList").style.display==="block")showMonthlyList();
 }
 
 /* 給油履歴表示 */
@@ -1388,83 +852,56 @@ if(a.date!==b.date)return b.date.localeCompare(a.date);
 return Number(b.mileage)-Number(a.mileage);
 });
 
-let historyHtml=`<h3 style="color:#1565c0;">⛽ 給油履歴</h3>`;
+let historyHtml='<h3 style="color:#1565c0;">⛽ 給油履歴</h3>';
 
 if(carRecords.length===0){
-historyHtml+=`<div class="fuel-history-item">まだ給油記録がありません</div>`;
+historyHtml+='<div class="fuel-history-item">まだ給油記録がありません</div>';
 }else{
 carRecords.forEach(function(record){
 let originalIndex=records.indexOf(record);
 let economy=getFuelEconomy(record);
-
 historyHtml+=`
 <div class="fuel-history-item">
 ${formatDateWithDay(record.date)}<br>
 給油時走行距離：<strong>${Number(record.mileage).toLocaleString()} km</strong><br>
 給油量：<strong>${Number(record.liters).toFixed(1)} L</strong><br>
 `;
-
 if(economy){
-historyHtml+=`燃費：<span class="fuel-economy">${economy.toFixed(1)} km/L</span>`;
+historyHtml+='燃費：<span class="fuel-economy">'+economy.toFixed(1)+' km/L</span>';
 }else{
-historyHtml+=`燃費：前回記録なし`;
+historyHtml+='燃費：前回記録なし';
 }
-
-historyHtml+=`
-<br>
-<button class="fuel-delete" onclick="deleteFuelRecord(${originalIndex})">削除</button>
-</div>
-`;
+historyHtml+=`<br><button class="fuel-delete" onclick="deleteFuelRecord(${originalIndex})">削除</button></div>`;
 });
 }
-
 document.getElementById("fuelHistory").innerHTML=historyHtml;
 }
 
 /* 日報の日付に対応するオイル交換 */
 function getOilText(date){
 let records=getOilRecords();
-
-let matching=records.filter(function(record){
-return record.date===date;
-});
-
+let matching=records.filter(function(record){return record.date===date;});
 if(matching.length===0)return "";
-
 let text="";
-
 matching.forEach(function(record){
 if(text)text+="<br>";
 text+="🛢️ "+Number(record.mileage).toLocaleString()+"km";
 });
-
 return text;
 }
 
 /* 日報の日付に対応する給油 */
 function getFuelText(date){
 let records=getFuelRecords();
-
-let matching=records.filter(function(record){
-return record.date===date;
-});
-
+let matching=records.filter(function(record){return record.date===date;});
 if(matching.length===0)return "";
-
 let text="";
-
 matching.forEach(function(record){
 if(text)text+="<br>";
-
 text+="⛽ "+Number(record.liters).toFixed(1)+"L";
-
 let economy=getFuelEconomy(record);
-
-if(economy){
-text+="<br>"+economy.toFixed(1)+" km/L";
-}
+if(economy)text+="<br>"+economy.toFixed(1)+" km/L";
 });
-
 return text;
 }
 
@@ -1472,18 +909,11 @@ return text;
 function getMonthlyFuelEconomy(month){
 let records=getFuelRecords();
 let settingsData=localStorage.getItem("soukouSettings");
-
 if(!settingsData)return null;
-
 let settings=JSON.parse(settingsData);
 
 let carRecords=records.filter(function(record){
-return(
-record.car===settings.car&&
-record.mileage!==undefined&&
-record.mileage!==null&&
-record.mileage!==""
-);
+return record.car===settings.car&&record.mileage!==undefined&&record.mileage!==null&&record.mileage!=="";
 });
 
 carRecords.sort(function(a,b){
@@ -1497,11 +927,9 @@ let totalLiters=0;
 carRecords.forEach(function(record,index){
 if(!record.date.startsWith(month))return;
 if(index===0)return;
-
 let previous=carRecords[index-1];
 let distance=Number(record.mileage)-Number(previous.mileage);
 let liters=Number(record.liters);
-
 if(distance>0&&liters>0){
 totalFuelDistance+=distance;
 totalLiters+=liters;
@@ -1509,11 +937,10 @@ totalLiters+=liters;
 });
 
 if(totalLiters<=0)return null;
-
 return totalFuelDistance/totalLiters;
 }
 
-/* 月間一覧（日付ごとに1行にまとめる） */
+/* 月間一覧 */
 function showMonthlyList(){
 let month=document.getElementById("printMonth").value;
 if(!month)return;
@@ -1522,23 +949,14 @@ let reports=JSON.parse(localStorage.getItem("soukouReports"))||[];
 let oilRecords=getOilRecords();
 let fuelRecords=getFuelRecords();
 
-let monthlyReports=reports.filter(function(report){
-return report.date&&report.date.startsWith(month);
-});
-
-let monthlyOilRecords=oilRecords.filter(function(record){
-return record.date&&record.date.startsWith(month);
-});
-
-let monthlyFuelRecords=fuelRecords.filter(function(record){
-return record.date&&record.date.startsWith(month);
-});
+let monthlyReports=reports.filter(function(report){return report.date&&report.date.startsWith(month);});
+let monthlyOilRecords=oilRecords.filter(function(record){return record.date&&record.date.startsWith(month);});
+let monthlyFuelRecords=fuelRecords.filter(function(record){return record.date&&record.date.startsWith(month);});
 
 let total=0;
 let body=document.getElementById("monthlyListBody");
 body.innerHTML="";
 
-/* 日報・給油・オイル交換の日付をまとめる */
 let dates=[...new Set([
 ...monthlyReports.map(function(record){return record.date;}),
 ...monthlyOilRecords.map(function(record){return record.date;}),
@@ -1546,51 +964,22 @@ let dates=[...new Set([
 ])].sort();
 
 dates.forEach(function(date){
-
-let dayReports=monthlyReports.filter(function(record){
-return record.date===date;
-});
-
-let dayOil=monthlyOilRecords.filter(function(record){
-return record.date===date;
-});
-
-let dayFuel=monthlyFuelRecords.filter(function(record){
-return record.date===date;
-});
+let dayReports=monthlyReports.filter(function(record){return record.date===date;});
+let dayOil=monthlyOilRecords.filter(function(record){return record.date===date;});
+let dayFuel=monthlyFuelRecords.filter(function(record){return record.date===date;});
 
 let report=dayReports[0]||{};
 let otherRecord=dayFuel[0]||dayOil[0]||{};
-
 let driver=report.driver||otherRecord.driver||"";
 let car=report.car||otherRecord.car||"";
 
-let start=dayReports.map(function(record){
-return record.start;
-}).filter(function(value){
-return value!==undefined&&value!==null&&value!=="";
-}).join(" / ");
+let start=dayReports.map(function(record){return record.start;}).filter(function(v){return v!==undefined&&v!==null&&v!=="";}).join(" / ");
+let end=dayReports.map(function(record){return record.end;}).filter(function(v){return v!==undefined&&v!==null&&v!=="";}).join(" / ");
+let distance=dayReports.map(function(record){return (Number(record.distance)||0)+" km";}).join(" / ");
+let work=dayReports.map(function(record){return record.work;}).filter(Boolean).join(" / ");
 
-let end=dayReports.map(function(record){
-return record.end;
-}).filter(function(value){
-return value!==undefined&&value!==null&&value!=="";
-}).join(" / ");
+dayReports.forEach(function(record){total+=Number(record.distance)||0;});
 
-let distance=dayReports.map(function(record){
-return (Number(record.distance)||0)+" km";
-}).join(" / ");
-
-let work=dayReports.map(function(record){
-return record.work;
-}).filter(Boolean).join(" / ");
-
-/* 走行距離合計は日報分だけを加算 */
-dayReports.forEach(function(record){
-total+=Number(record.distance)||0;
-});
-
-/* 同じ日付の給油・オイル交換をまとめる */
 let fuelText=getFuelText(date);
 let oilText=getOilText(date);
 
@@ -1610,23 +999,12 @@ body.innerHTML+=`
 });
 
 if(dates.length===0){
-body.innerHTML=`
-<tr>
-<td colspan="9">この月の日報はありません</td>
-</tr>
-`;
+body.innerHTML='<tr><td colspan="9">この月の日報はありません</td></tr>';
 }
 
 let monthlyFuelEconomy=getMonthlyFuelEconomy(month);
-
 let summaryText="月間走行距離合計："+total.toLocaleString()+" km";
-
-if(monthlyFuelEconomy!==null){
-summaryText+="　｜　月間燃費："+monthlyFuelEconomy.toFixed(1)+" km/L";
-}else{
-summaryText+="　｜　月間燃費：---";
-}
-
+summaryText+=monthlyFuelEconomy!==null?"　｜　月間燃費："+monthlyFuelEconomy.toFixed(1)+" km/L":"　｜　月間燃費：---";
 document.getElementById("monthlySummary").textContent=summaryText;
 }
 
@@ -1634,7 +1012,6 @@ document.getElementById("monthlySummary").textContent=summaryText;
 function toggleMonthlyList(){
 let list=document.getElementById("monthlyList");
 let button=document.getElementById("monthlyListButton");
-
 if(list.style.display==="block"){
 list.style.display="none";
 button.textContent="📅 月間日報一覧を見る";
@@ -1646,13 +1023,11 @@ button.textContent="📕 月間日報一覧を閉じる";
 }
 
 /* =====================================
-   A4 PDF印刷・縦向き1枚調整版
+   A4 PDF印刷・31日固定・A4縦1枚版
 ===================================== */
-
 function openMonthlyPrint(){
 
 let month=document.getElementById("printMonth").value;
-
 if(!month){
 alert("印刷する月を選択してください");
 return;
@@ -1660,19 +1035,12 @@ return;
 
 let reports=JSON.parse(localStorage.getItem("soukouReports"))||[];
 let settingsData=localStorage.getItem("soukouSettings");
-
 let settings=settingsData?JSON.parse(settingsData):{
-company:"会社名未設定",
-car:"未設定",
-driver:"未設定"
+company:"会社名未設定",car:"未設定",driver:"未設定"
 };
 
 let monthlyReports=reports.filter(function(r){
 return r.date&&r.date.startsWith(month);
-});
-
-monthlyReports.sort(function(a,b){
-return a.date.localeCompare(b.date);
 });
 
 let oilRecords=getOilRecords().filter(function(r){
@@ -1690,16 +1058,16 @@ return sum+(Number(r.distance)||0);
 
 let monthlyFuelEconomy=getMonthlyFuelEconomy(month);
 
-/* 日付ごとにまとめる */
-let dates=[...new Set([
-...monthlyReports.map(r=>r.date),
-...oilRecords.map(r=>r.date),
-...fuelRecords.map(r=>r.date)
-])].sort();
+let year=Number(month.substring(0,4));
+let monthNumber=Number(month.substring(5,7));
+let daysInMonth=new Date(year,monthNumber,0).getDate();
 
+/* 31日分を必ず作成 */
 let rows="";
 
-dates.forEach(function(date){
+for(let day=1;day<=31;day++){
+
+let date=month+"-"+String(day).padStart(2,"0");
 
 let dayReports=monthlyReports.filter(function(r){
 return r.date===date;
@@ -1714,7 +1082,6 @@ return r.date===date;
 });
 
 let report=dayReports[0]||{};
-
 let otherRecord=dayFuel[0]||dayOil[0]||{};
 
 let driver=report.driver||otherRecord.driver||"";
@@ -1722,11 +1089,15 @@ let car=report.car||otherRecord.car||"";
 
 let start=dayReports.map(function(r){
 return r.start;
-}).filter(Boolean).join(" / ");
+}).filter(function(v){
+return v!==undefined&&v!==null&&v!=="";
+}).join(" / ");
 
 let end=dayReports.map(function(r){
 return r.end;
-}).filter(Boolean).join(" / ");
+}).filter(function(v){
+return v!==undefined&&v!==null&&v!=="";
+}).join(" / ");
 
 let distance=dayReports.map(function(r){
 return (Number(r.distance)||0)+" km";
@@ -1736,29 +1107,29 @@ let work=dayReports.map(function(r){
 return r.work;
 }).filter(Boolean).join(" / ");
 
-let fuelText=dayFuel.map(function(r){
-
-let text=
-Number(r.mileage).toLocaleString()+"km / "+
-Number(r.liters).toFixed(1)+"L";
-
-let economy=getFuelEconomy(r);
-
-if(economy){
-text+=" / "+economy.toFixed(1)+"km/L";
+/* 実際に存在する日だけ曜日を表示 */
+let dateLabel=monthNumber+"/"+day;
+if(day<=daysInMonth){
+dateLabel=formatDateWithDay(date);
 }
 
+/* 給油 */
+let fuelText=dayFuel.map(function(r){
+let text=Number(r.mileage).toLocaleString()+"km / "+Number(r.liters).toFixed(1)+"L";
+let economy=getFuelEconomy(r);
+if(economy)text+=" / "+economy.toFixed(1)+"km/L";
 return text;
-
 }).join("、");
 
+/* オイル交換 */
 let oilText=dayOil.map(function(r){
 return Number(r.mileage).toLocaleString()+"km";
 }).join("、");
 
+/* 31日分の行 */
 rows+=`
 <tr>
-<td>${formatDateWithDay(date)}</td>
+<td>${dateLabel}</td>
 <td>${driver}</td>
 <td>${car}</td>
 <td>${start}</td>
@@ -1769,19 +1140,7 @@ rows+=`
 <td class="oil">${oilText}</td>
 </tr>
 `;
-});
-
-if(rows===""){
-rows='<tr><td colspan="9">この月の日報はありません</td></tr>';
 }
-
-/* 月の表示 */
-let year=month.substring(0,4);
-let monthNumber=Number(month.substring(5,7));
-
-/* 行数に合わせて高さを計算 */
-let rowCount=Math.max(dates.length,1);
-let rowHeight=Math.max(4,Math.min(8,(244-8)/rowCount));
 
 let printWindow=window.open("","_blank");
 
@@ -1798,8 +1157,6 @@ printWindow.document.write(`
 <title>${year}年${monthNumber}月 走行日報</title>
 
 <style>
-
-/* A4縦向き */
 @page{
 size:A4 portrait;
 margin:5mm;
@@ -1818,10 +1175,9 @@ color:#000;
 }
 
 body{
-font-size:9px;
+font-size:8px;
 }
 
-/* 印刷用紙 */
 .print-page{
 width:100%;
 height:287mm;
@@ -1831,27 +1187,24 @@ flex-direction:column;
 overflow:hidden;
 }
 
-/* タイトル */
 h1{
 text-align:center;
-font-size:18px;
-margin:0 0 3mm;
+font-size:17px;
+margin:0 0 2mm;
 flex-shrink:0;
 }
 
-/* 基本情報 */
 .info{
 display:flex;
 justify-content:space-between;
 border:1px solid #000;
-padding:3mm;
-margin-bottom:3mm;
-font-size:11px;
+padding:2mm 3mm;
+margin-bottom:2mm;
+font-size:10px;
 font-weight:bold;
 flex-shrink:0;
 }
 
-/* 表 */
 .table-area{
 flex:1;
 min-height:0;
@@ -1864,13 +1217,13 @@ width:100%;
 height:100%;
 table-layout:fixed;
 border-collapse:collapse;
-font-size:9px;
-line-height:1.2;
+font-size:8px;
+line-height:1.1;
 }
 
 th,td{
 border:1px solid #000;
-padding:1mm;
+padding:0.5mm;
 text-align:center;
 vertical-align:middle;
 overflow:hidden;
@@ -1880,13 +1233,13 @@ word-break:break-all;
 
 th{
 background:#eeeeee;
-font-size:9px;
+font-size:8px;
 font-weight:bold;
-height:8mm;
+height:7mm;
 }
 
 tbody tr{
-height:${rowHeight}mm;
+height:7mm;
 }
 
 .left{
@@ -1897,17 +1250,15 @@ text-align:left;
 font-weight:bold;
 }
 
-/* 合計 */
 .total{
-margin-top:3mm;
-padding:3mm 1mm;
+margin-top:2mm;
+padding:2mm 1mm;
 text-align:right;
-font-size:11px;
+font-size:10px;
 font-weight:bold;
 flex-shrink:0;
 }
 
-/* ボタン */
 .buttons{
 text-align:center;
 margin-top:15px;
@@ -1919,9 +1270,7 @@ font-size:16px;
 margin:5px;
 }
 
-/* 印刷時 */
 @media print{
-
 @page{
 size:A4 portrait;
 margin:5mm;
@@ -1964,9 +1313,7 @@ background:#eeeeee !important;
 -webkit-print-color-adjust:exact;
 print-color-adjust:exact;
 }
-
 }
-
 </style>
 </head>
 
@@ -2017,7 +1364,6 @@ ${rows}
 </tbody>
 
 </table>
-
 </div>
 
 <div class="total">
@@ -2025,8 +1371,7 @@ ${rows}
 ${totalDistance.toLocaleString()} km
 　｜　
 月間燃費：
-${monthlyFuelEconomy!==null?
-monthlyFuelEconomy.toFixed(1)+" km/L":"---"}
+${monthlyFuelEconomy!==null?monthlyFuelEconomy.toFixed(1)+" km/L":"---"}
 </div>
 
 </div>
@@ -2061,7 +1406,6 @@ function setPrintMonth(){
 let today=new Date();
 let year=today.getFullYear();
 let month=String(today.getMonth()+1).padStart(2,"0");
-
 document.getElementById("printMonth").value=year+"-"+month;
 }
 
@@ -2076,10 +1420,8 @@ updateFuelManagement();
 
 document.getElementById("monthlyList").style.display="none";
 document.getElementById("monthlyListButton").textContent="📅 月間日報一覧を見る";
-
 document.getElementById("oilManagement").style.display="none";
 document.getElementById("oilToggleButton").textContent="🛢️ オイル交換管理を見る";
-
 document.getElementById("fuelManagement").style.display="none";
 document.getElementById("fuelToggleButton").textContent="⛽ 給油管理を見る";
 
@@ -2087,12 +1429,8 @@ document.getElementById("fuelToggleButton").textContent="⛽ 給油管理を見�
 if("serviceWorker" in navigator){
 window.addEventListener("load",function(){
 navigator.serviceWorker.register("sw.js")
-.then(function(){
-console.log("Service Worker登録成功");
-})
-.catch(function(error){
-console.log("Service Worker登録エラー：",error);
-});
+.then(function(){console.log("Service Worker登録成功");})
+.catch(function(error){console.log("Service Worker登録エラー：",error);});
 });
 }
 </script>
