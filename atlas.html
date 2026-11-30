@@ -1,9 +1,8 @@
 
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="atlas-manifest.json">
 <meta name="theme-color" content="#555555">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -911,12 +910,12 @@ document.getElementById("oilToggleButton").textContent="🛢️ オイル交換�
 document.getElementById("fuelManagement").style.display="none";
 document.getElementById("fuelToggleButton").textContent="⛽ 給油管理を見る";
 
-/* PWA */
+/* アトラス専用PWA */
 if("serviceWorker" in navigator){
 window.addEventListener("load",function(){
-navigator.serviceWorker.register("sw.js")
-.then(function(){console.log("Service Worker登録成功");})
-.catch(function(error){console.log("Service Worker登録エラー：",error);});
+navigator.serviceWorker.register("./atlas-sw.js")
+.then(function(){console.log("Atlas Service Worker登録成功");})
+.catch(function(error){console.log("Atlas Service Worker登録エラー：",error);});
 });
 }
 </script>
