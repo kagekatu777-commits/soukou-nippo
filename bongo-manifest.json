@@ -1,1 +1,19 @@
 
+
+{
+  "name": "マツダボンゴ走行日報",
+  "short_name": "ボンゴ日報",
+  "start_url": "./bongo.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#555555",
+  "icons": [
+    {
+      "src": "bongo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
